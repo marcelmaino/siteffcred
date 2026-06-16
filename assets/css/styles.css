@@ -1,0 +1,307 @@
+/* ===========================================================
+   FF Cred — estilos base e utilitários de animação
+   =========================================================== */
+
+:root {
+  --ink: #07221f;
+  --forest: #0c322d;
+  --forest-700: #114039;
+  --cream: #f4f3ee;
+  --gold: #d2a24c;
+  --gold-light: #e7c886;
+  --aqua: #34d8c4;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* Lenis controla o scroll; desliga o smooth nativo quando ativo */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--cream);
+  color: var(--forest);
+  overflow-x: hidden;
+}
+
+/* ---- Tipografia auxiliar ---- */
+.text-gradient-gold {
+  background: linear-gradient(95deg, #e7c886 0%, #d2a24c 45%, #b5863a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* ---- Botões ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 56px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  padding: 0.95rem 1.6rem;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s, color 0.3s, box-shadow 0.3s, border-color 0.3s;
+  will-change: transform;
+}
+.btn:hover {
+  transform: translateY(-3px);
+}
+.btn .btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn:hover .btn-arrow {
+  transform: rotate(-45deg);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #1a1205;
+  box-shadow: 0 16px 40px -8px rgba(210, 162, 76, 0.45);
+}
+.btn-gold:hover {
+  background: var(--gold-light);
+}
+.btn-gold .btn-arrow {
+  background: #1a1205;
+  color: var(--gold);
+}
+
+.btn-dark {
+  background: var(--forest);
+  color: #fff;
+}
+.btn-dark:hover {
+  background: var(--forest-700);
+}
+.btn-dark .btn-arrow {
+  background: #fff;
+  color: var(--forest);
+}
+
+.btn-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+.btn-ghost .btn-arrow {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ---- Cartões ---- */
+.card-lift {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s, border-color 0.3s;
+}
+.card-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -12px rgba(7, 34, 31, 0.22);
+}
+
+/* ---- Chips eyebrow (pílula contornada) ---- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  border-radius: 46px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ===========================================================
+   Animações de scroll (estado inicial; GSAP revela)
+   =========================================================== */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(38px);
+  will-change: transform, opacity;
+}
+[data-reveal-x] {
+  opacity: 0;
+  transform: translateX(-44px);
+  will-change: transform, opacity;
+}
+.split-line {
+  overflow: hidden;
+}
+.split-line > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* fallback caso o JS não rode */
+.no-js [data-reveal],
+.no-js [data-reveal-x] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal-x] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---- Marquee de logos / texto ---- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---- Acordeão ---- */
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.accordion-item.open .accordion-body {
+  max-height: 320px;
+}
+.accordion-item.open .accordion-icon {
+  transform: rotate(45deg);
+}
+.accordion-icon {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- Header ---- */
+.site-header {
+  transition: transform 0.4s ease, background 0.4s ease, backdrop-filter 0.4s,
+    box-shadow 0.4s, top 0.4s ease;
+}
+.site-header.scrolled {
+  top: 0;
+  background: rgba(7, 34, 31, 0.82);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(7, 34, 31, 0.25);
+}
+.site-header.hide {
+  transform: translateY(-110%);
+}
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ---- Mobile menu ---- */
+.mobile-panel {
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mobile-panel.open {
+  transform: translateX(0);
+}
+
+/* ---- Hero canvas ---- */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- Glow decorativo ---- */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ---- Linha contadora ---- */
+.counter {
+  font-variant-numeric: tabular-nums;
+}
+
+/* scrollbar discreta */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--forest);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark, #b5863a);
+  border-radius: 8px;
+}
